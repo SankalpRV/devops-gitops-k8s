@@ -1,0 +1,27 @@
+# Number of container pods to run simultaneously
+replicaCount: 2
+
+image:
+  repository: gitops-portal
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+# Application environment configuration (injected into frontend dashboard)
+app:
+  environment: "Development"
+  version: "1.0.0"
+
+# Kubernetes Service networking configuration
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+# Resource limits protect the cluster from crashing if a pod uses too much memory
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
