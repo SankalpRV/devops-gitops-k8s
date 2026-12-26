@@ -1,4 +1,4 @@
-replicaCount: 2
+replicaCount: 3
 
 image:
   repository: gitops-portal
@@ -6,8 +6,8 @@ image:
   pullPolicy: IfNotPresent
 
 app:
-  environment: "Development"
-  version: "1.0.0"
+  environment: "Production"
+  version: "2.0.0"
 
 service:
   type: NodePort
